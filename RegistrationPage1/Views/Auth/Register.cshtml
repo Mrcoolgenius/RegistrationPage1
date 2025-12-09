@@ -1,0 +1,55 @@
+﻿
+@{
+    ViewBag.Title = "Registration";
+}
+
+<h2>Registration</h2>
+
+<form id="Registration_form">
+    <label>Name</label>
+    <input type="text" id="Name" value="" />
+
+    <br />
+    <label>Email</label>
+
+        <input type="email" id="Email" value="" />
+    <br />
+    <label>Create password</label>
+        <input type="password" id="CreatePassword" value="" />
+    <br />
+    <label> Confirm Password</label>
+        <input type="password" id="ConfirmPassword" value="" />
+    <br />
+    <br />
+        <button type="submit">Register</button>
+</form>
+<p id="msg"></p>
+
+<script>
+    document.getElementById("Register_form").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const data = {
+            Name: document.getElementById("Name").value,
+            Email: document.getElementById("Email").value,
+            CreatePassword: document.getElementById("CreatePassword").value,
+            ConfirmPassword: document.getElementById("ConfirmPassword").value,
+            
+        };
+        fetch('/Auth/Register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+            .then(res => res.json())
+            .then(result => {
+                const msg = document.getElementById("msg");
+                msg.textContent = result.message
+
+            })
+    }
+    </script>
+
+
